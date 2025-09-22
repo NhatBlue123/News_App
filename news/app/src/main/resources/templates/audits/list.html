@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: content">
+<div>
+    <h2>Article Audit Logs</h2>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+        <tr>
+            <th>ID</th><th>Article</th><th>Action</th><th>Changed By</th><th>Changed At</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="audit : ${audits}">
+            <td th:text="${audit.id}"></td>
+            <td th:text="${audit.article.title}"></td>
+            <td th:text="${audit.action}"></td>
+            <td th:text="${audit.changedBy}"></td>
+            <td th:text="${#temporals.format(audit.changedAt, 'dd/MM/yyyy HH:mm')}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</html>

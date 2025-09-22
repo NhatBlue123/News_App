@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: content">
+<div>
+    <h2>Users</h2>
+    <a th:href="@{/users/new}" class="btn btn-primary mb-3">Add User</a>
+    <table class="table table-bordered">
+        <thead class="table-dark">
+        <tr>
+            <th>ID</th><th>Username</th><th>Role</th><th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.id}"></td>
+            <td th:text="${user.username}"></td>
+            <td th:text="${user.role}"></td>
+            <td>
+                <a th:href="@{|/users/edit/${user.id}|}" class="btn btn-sm btn-warning">Edit</a>
+                <a th:href="@{|/users/delete/${user.id}|}" class="btn btn-sm btn-danger"
+                   onclick="return confirm('Delete user?')">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</html>

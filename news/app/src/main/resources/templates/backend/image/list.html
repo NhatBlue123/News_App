@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: content">
+<div>
+    <h2>Images</h2>
+    <a th:href="@{/images/new}" class="btn btn-primary mb-3">Add Image</a>
+    <table class="table table-hover">
+        <thead class="table-dark">
+        <tr>
+            <th>ID</th><th>Article</th><th>Path</th><th>Preview</th><th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="img : ${images}">
+            <td th:text="${img.id}"></td>
+            <td th:text="${img.article.title}"></td>
+            <td th:text="${img.path}"></td>
+            <td><img th:src="@{${img.path}}" class="img-thumbnail" style="max-height:80px"/></td>
+            <td>
+                <a th:href="@{|/images/edit/${img.id}|}" class="btn btn-sm btn-warning">Edit</a>
+                <a th:href="@{|/images/delete/${img.id}|}" class="btn btn-sm btn-danger"
+                   onclick="return confirm('Delete image?')">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Bài báo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+
+<h2 th:text="${isNew} ? 'Sửa Bài báo' : 'Thêm Bài báo'"></h2>
+<a href="/" class="btn btn-success mb-3">🏠 Home</a>
+
+<form th:action="${isNew} ? @{/publisher/articles/save} : @{/publisher/articles/update/{id}(id=${article.id})}"
+      method="post" th:object="${article}" enctype="multipart/form-data">
+    <input type="hidden" th:field="*{id}"/>
+
+    <div class="mb-3">
+        <label>Tiêu đề</label>
+        <input type="text" class="form-control" th:field="*{title}" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Mô tả ngắn</label>
+        <textarea class="form-control" th:field="*{shortDesc}" rows="3"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Nội dung</label>
+        <textarea class="form-control" th:field="*{content}" rows="6"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Ảnh minh họa</label>
+        <input type="file" name="images" multiple class="form-control">
+        <small class="form-text text-muted">Có thể chọn nhiều ảnh</small>
+    </div>
+
+    <!-- Hiển thị ảnh hiện tại khi sửa -->
+    <div th:if="${article.thumbnail != null}">
+        <label>Ảnh hiện tại:</label>
+        <div>
+            <img th:each="img : ${article.thumbnail}"
+                 th:src="@{'/uploads/images/' + ${img}}"
+                 alt="thumbnail"
+                 class="img-thumbnail me-2 mb-2"
+                 style="max-width: 200px;">
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label>Chuyên mục</label>
+        <select class="form-select" name="categoryId" required>
+            <option th:each="cat : ${categories}"
+                    th:value="${cat.id}"
+                    th:text="${cat.name}">
+            </option>
+        </select>
+    </div>
+
+    <div class="mb-3 form-check">
+        <input type="checkbox" class="form-check-input" name="publishNow"
+               th:checked="${article.status != null and article.status.name() == 'published'}">
+        <label class="form-check-label">Xuất bản ngay</label>
+    </div>
+
+    <button type="submit" class="btn btn-success">Lưu</button>
+    <a href="/publisher/articles" class="btn btn-secondary">Hủy</a>
+</form>
+
+</body>
+</html>

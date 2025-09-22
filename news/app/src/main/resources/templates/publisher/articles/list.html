@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quản lý Bài báo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+
+<h2>Quản lý Bài báo</h2>
+<a href="/publisher/articles/create" class="btn btn-success mb-3">+ Thêm Bài báo</a>
+<a href="/" class="btn btn-secondary mb-3">🏠 Home</a>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+    <tr>
+        <th>ID</th>
+        <th>Tiêu đề</th>
+        <th>Mô tả ngắn</th>
+        <th>Chuyên mục</th>
+        <th>Trạng thái</th>
+        <th>Hành động</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="a : ${articles}">
+        <td th:text="${a.id}"></td>
+        <td th:text="${a.title}"></td>
+        <td th:text="${a.shortDesc}"></td>
+        <td th:text="${a.category.name}"></td>
+        <td>
+            <span th:text="${a.status}"></span>
+        </td>
+        <td>
+            <a th:href="@{/publisher/articles/edit/{id}(id=${a.id})}" class="btn btn-primary btn-sm">Sửa</a>
+            <a th:href="@{/publisher/articles/delete/{id}(id=${a.id})}"
+               class="btn btn-danger btn-sm"
+               onclick="return confirm('Xóa bài này?')">Xóa</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<!-- Thông tin phân trang -->
+<div class="d-flex justify-content-between align-items-center">
+    <div>
+        Trang <span th:text="${currentPage + 1}"></span> / <span th:text="${totalPages}"></span>
+    </div>
+    <div>
+        <nav th:if="${totalPages > 1}">
+            <ul class="pagination mb-0">
+
+                <!-- Nút Previous -->
+                <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/publisher/articles(page=${currentPage - 1}, size=${size})}">Trước</a>
+                </li>
+
+                <!-- Số trang -->
+                <li class="page-item"
+                    th:each="i : ${#numbers.sequence(
+                        currentPage > 2 ? currentPage - 2 : 0,
+                        currentPage + 2 < totalPages - 1 ? currentPage + 2 : totalPages - 1)}"
+                    th:classappend="${i == currentPage} ? 'active'">
+                    <a class="page-link"
+                       th:href="@{/publisher/articles(page=${i}, size=${size})}"
+                       th:text="${i + 1}"></a>
+                </li>
+
+                <!-- Nút Next -->
+                <li class="page-item" th:classappend="${currentPage == totalPages - 1} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/publisher/articles(page=${currentPage + 1}, size=${size})}">Sau</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>
+
+</body>
+</html>
